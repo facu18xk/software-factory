@@ -1,0 +1,37 @@
+# Shared Agent Execution Protocol
+
+> v0.0 — Applies to every execution agent
+
+## Three layers
+
+| Layer | Responsibility |
+| --- | --- |
+| State machine | Fundamental lifecycle of an agent type |
+| Execution protocol | Communication, escalation, blocking and termination |
+| Skills | How individual states are performed effectively |
+
+State machines describe individual execution runs, not the entire ticket lifecycle. Skills and protocols can evolve without redesigning the fundamental lifecycle.
+
+## Communication
+
+All agent-to-agent assignments, clarifications, progress, findings, feedback and handoffs flow through GitHub issues and comments. Humans do not manually transfer messages between sessions.
+
+- Read the assigned issue, relevant ancestor context, repository knowledge and new comments before starting or resuming.
+- Resolve local decisions within scope; report blockers to the assigned issue.
+- Know the scope of concurrent work. Escalate discoveries affecting siblings to the parent wave issue, and broader conflicts to the appropriate ancestor.
+- If a shared assumption is invalidated, identify affected work and notify the responsible orchestrator and human operator through GitHub; request suspension of affected work.
+- Distinguish proposals from approved decisions. Do not silently alter scope or shared contracts.
+- Publish an outcome on the issue before ending a run. Link supporting evidence, PRs and durable repository artifacts as applicable.
+- Do not self-accept or self-close assigned tickets.
+
+## Run outcomes
+
+| Outcome | Meaning |
+| --- | --- |
+| Successful | Assigned output and evidence published for independent review. |
+| Blocked | External dependency or consequential decision prevents progress; publish the blocker and required action. |
+| Failed | Execution could not complete; publish the failure, evidence and remaining work where possible. |
+
+These outcomes apply across all agent types. Blocking and failure may interrupt any normal state; they are not repeated in every role-specific diagram. A successful run is distinct from ticket acceptance.
+
+The runtime mechanism for starting, resuming and recovering runs remains an open implementation decision.
