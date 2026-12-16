@@ -1,0 +1,128 @@
+# Software Factory
+
+> v0.0 — Foundational operating model
+
+A GitHub-native, human-directed system for turning business intent into verified software through context-aware agents, explicit planning and independent verification.
+
+The goal is to improve an existing engineering workflow incrementally, not build an autonomous platform upfront.
+
+## 1. Knowledge model: stock and flow
+
+| Stock — repository files | Flow — GitHub issues and comments |
+| --- | --- |
+| Architecture and ADRs | Initiatives and investigations |
+| Domain knowledge and contracts | Execution plans and tickets |
+| Skills, conventions and invariants | Discoveries, decisions and feedback |
+| Tests and verification procedures | Progress, evidence and handoffs |
+
+Issues coordinate active work. Durable engineering knowledge belongs in version-controlled files, linked to the issues and PRs that produced it. Completed work should improve both the software and the knowledge available for future work.
+
+## 2. Context hierarchy
+
+An **initiative** is an outcome-oriented root issue, not an implementation ticket. It owns the business problem, objectives, constraints, budget and desired outcome.
+
+```mermaid
+flowchart TD
+    I["Initiative: business intent"]
+    I --> P["Problem space"]
+    P --> P1["Research / jobs to be done"]
+    P --> P2["Requirements / desired outcome"]
+    I --> S["Solution space"]
+    S --> C["Current-state investigation"]
+    S --> M["Transformation plan"]
+    S --> W1["Wave 1: shared context"]
+    S --> W2["Wave 2: shared context"]
+    W1 --> T1["Ticket A"]
+    W1 --> T2["Ticket B"]
+    W2 --> T3["Ticket C"]
+    W2 --> T4["Ticket D"]
+```
+
+- Each node owns its local context and shares relevant context with descendants.
+- Orchestrator sessions branch from their parent; retrieve relevant ancestor decisions and repository knowledge on demand.
+- Ticket reviewers retain the planning rationale; coding agents receive focused, actionable specifications.
+- Discoveries and compressed handoffs propagate upward. Siblings communicate through comments on their common parent, rather than exchanging entire execution histories.
+
+## 3. Initiative lifecycle
+
+```mermaid
+flowchart TD
+    A["Understand the problem"] --> B["Define desired state"]
+    B --> C["Investigate current state"]
+    C --> D["Map the delta"]
+    D --> E{"Enough context?"}
+    E -->|No| C
+    E -->|Yes| F["Specify tickets, acceptance criteria and dependencies"]
+    F --> G["Execute and independently verify"]
+    G --> H["Integrate and consolidate knowledge"]
+    H --> J["Verify initiative outcome"]
+```
+
+**Context sufficiency:** investigate until the intent, relevant system behavior, required changes, dependencies, invariants and verification strategy are understood. Resolve uncertainties that could invalidate the plan or affect multiple tickets before parallel execution. Delegate local uncertainties to implementers; escalate business decisions to the owner.
+
+## 4. Execution dependency graph
+
+The context tree defines knowledge and responsibility. A separate directed acyclic graph (DAG) defines execution order.
+
+```mermaid
+flowchart LR
+    subgraph W1["Wave 1"]
+        A["Ticket A"]
+    end
+    subgraph W2["Wave 2"]
+        B["Ticket B"]
+        C["Ticket C"]
+    end
+    subgraph W3["Wave 3"]
+        D["Ticket D"]
+    end
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+```
+
+Illustrative: B and C can run concurrently after A is accepted and integrated. D waits for both. Agents know the scope of concurrent work. Waves group related work; explicit dependencies determine readiness.
+
+## 5. Roles and ticket lifecycle
+
+| Role | Responsibility |
+| --- | --- |
+| Initiative orchestrator | Business intent, global plan and cross-wave decisions |
+| Wave orchestrator | Shared contracts, ticket coordination and dependencies |
+| Ticket planner / reviewer | Specify the ticket, preserve rationale, independently verify, accept and integrate |
+| Coding agent | Investigate locally, implement, test and publish evidence |
+
+```mermaid
+flowchart TD
+    W["Wave orchestrator"] --> R["Branch session: ticket planner / reviewer"]
+    R -->|Issue: scope, constraints, ACs| A["Coding agent"]
+    A -->|PR and evidence| V{"Independent review"}
+    R --> V
+    V -->|Corrections via issue comments| A
+    V -->|Accepted| M["Merge and close ticket"]
+    M -->|Outcome and relevant discoveries| W
+    M --> K["Update durable knowledge when needed"]
+```
+
+Each ticket specifies its scope, relevant context, dependencies, constraints and testable acceptance criteria (ACs). Implementation occurs in isolated branches/worktrees. Acceptance requires evidence, not the implementer's assertion alone.
+
+## 6. Communication and escalation
+
+| Scope | Channel | Action |
+| --- | --- | --- |
+| Local | Ticket comments | Resolve or request corrections |
+| Shared | Parent wave comments | Publish findings and coordinate affected tickets |
+| Cross-wave / business | Ancestor issue comments | Escalate to the responsible orchestrator or owner |
+
+If a discovery invalidates a shared assumption or contract, identify affected agents, notify the human operator and request suspension of impacted work until resolved. Distinguish proposed changes from approved decisions. Preserve architectural decisions in repository files.
+
+## 7. Initial implementation direction
+
+- **v0.0:** formalize the existing workflow.
+- **v0.1:** minimal frontend to navigate initiatives, issue trees, dependency graphs, agent sessions and execution state; GitHub remains the persistent backend.
+- **v0.2+:** automate context retrieval, coordination and repetitive transitions as real bottlenecks emerge.
+
+Session management, state synchronization, agent runtimes and automation boundaries remain open implementation decisions.
+
+**Principle:** build the factory around real engineering friction. Preserve what works, automate what repeatedly costs time, and let project knowledge compound.
