@@ -29,18 +29,24 @@ flowchart TD
     P --> P2["Requirements / desired outcome"]
     I --> S["Solution space"]
     S --> C["Current-state investigation"]
-    S --> M["Transformation plan"]
-    S --> W1["Wave 1: shared context"]
-    S --> W2["Wave 2: shared context"]
-    W1 --> T1["Ticket A"]
-    W1 --> T2["Ticket B"]
-    W2 --> T3["Ticket C"]
-    W2 --> T4["Ticket D"]
+    S --> M["Transformation plan and ticket map"]
+    C -. informs .-> M
+    M --> W1["Wave 1: orchestrator"]
+    M --> W2["Wave 2: orchestrator"]
+    W1 --> T1["Ticket A: planner / reviewer"]
+    W1 --> T2["Ticket B: planner / reviewer"]
+    W2 --> T3["Ticket C: planner / reviewer"]
+    W2 --> T4["Ticket D: planner / reviewer"]
+    T1 --> A1["Coding agent A"]
+    T2 --> A2["Coding agent B"]
+    T3 --> A3["Coding agent C"]
+    T4 --> A4["Coding agent D"]
 ```
 
 - Each node owns its local context and shares relevant context with descendants.
 - Orchestrator sessions branch from their parent; retrieve relevant ancestor decisions and repository knowledge on demand.
-- Ticket reviewers retain the planning rationale; coding agents receive focused, actionable specifications.
+- Current-state investigation informs the transformation plan. Waves and their tickets are derived from that plan, not independent of it.
+- Each ticket has a dedicated planner / reviewer session branched from the wave orchestrator. This session retains the planning rationale, independently verifies and accepts the implementation; the coding agent receives a focused, actionable specification.
 - Discoveries and compressed handoffs propagate upward. Siblings communicate through comments on their common parent, rather than exchanging entire execution histories.
 
 ## 3. Initiative lifecycle
@@ -62,7 +68,7 @@ flowchart TD
 
 ## 4. Execution dependency graph
 
-The context tree defines knowledge and responsibility. A separate directed acyclic graph (DAG) defines execution order.
+The context tree defines knowledge and responsibility. A separate directed acyclic graph (DAG) defines execution order. Each ticket node represents the full implementation–review–acceptance cycle, not just coding.
 
 ```mermaid
 flowchart LR
