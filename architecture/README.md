@@ -1,0 +1,5 @@
+# Factory Architecture
+
+Owns system topology, machine boundaries, dependencies and cross-machine architecture decisions.
+
+Record decisions with rationale, affected machines and references to the originating issues/PRs. Keep subsystem-specific decisions in the relevant machine. Reference canonical contracts rather than restating them.

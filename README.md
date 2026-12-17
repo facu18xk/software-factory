@@ -123,7 +123,30 @@ Each ticket specifies its scope, relevant context, dependencies, constraints and
 
 If a discovery invalidates a shared assumption or contract, identify affected agents, notify the human operator and request suspension of impacted work until resolved. Distinguish proposed changes from approved decisions. Preserve architectural decisions in repository files.
 
-## 7. Initial implementation direction
+## 7. Factory and machine structure
+
+This repository is a reusable factory blueprint. Instantiate it for a product and create machines from the [machine template](templates/machine/README.md). A machine owns a bounded subsystem; an initiative may span multiple machines.
+
+| Area | Factory-wide responsibility |
+| --- | --- |
+| [agents/](agents/) | Execution roles, state machines and shared protocol |
+| [architecture/](architecture/) | System topology, boundaries and cross-machine decisions |
+| [knowledge/](knowledge/) | Shared business and domain knowledge |
+| [contracts/](contracts/) | Cross-machine interfaces, ownership and invariants |
+| [skills/](skills/) | Reusable engineering capabilities |
+| [verification/](verification/) | Integration and system-wide correctness |
+| [machines/](machines/) | Product-specific machine instances |
+
+Each machine has its own README, architecture, knowledge, contracts, skills and verification. Its README identifies the subsystem, source repositories, boundaries, dependencies and entry points for the agent's context.
+
+- **Local correctness:** each machine satisfies its own responsibilities and contracts.
+- **Global correctness:** independently produced changes remain compatible and jointly satisfy the initiative.
+- **Authority:** define shared knowledge and contracts once, with a clear owner. Reference them rather than copy them.
+- **Asynchronous execution:** use versioned contracts, explicit ticket dependencies, isolated work and integration checks. Escalate changes that invalidate assumptions through the relevant GitHub issue before affected work continues.
+
+GitHub issues remain the flow of work; this structure holds the stock of project knowledge. Do not duplicate live ticket state in repository files.
+
+## 8. Initial implementation direction
 
 - **v0.0:** formalize the existing workflow.
 - **v0.1:** minimal frontend to navigate initiatives, issue trees, dependency graphs, agent sessions and execution state; GitHub remains the persistent backend.
