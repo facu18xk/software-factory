@@ -18,8 +18,8 @@ All agent-to-agent assignments, clarifications, progress, findings, feedback and
 
 - Read the assigned issue, relevant ancestor context, repository knowledge and new comments before starting or resuming.
 - Resolve local decisions within scope; report blockers to the assigned issue.
-- Know the scope of concurrent work. Escalate discoveries affecting siblings to the parent wave issue, and broader conflicts to the appropriate ancestor.
-- If a shared assumption is invalidated, identify affected work and notify the responsible orchestrator and human operator through GitHub; request suspension of affected work.
+- Know the scope of concurrent work. Publish cross-cutting discoveries on the assigned issue for its reviewer; the reviewer escalates to the parent wave issue, and the wave escalates broader conflicts to the appropriate ancestor. Do not coordinate directly with sibling agents.
+- If a shared assumption is invalidated, stop affected local work, identify impacted tickets, and use the upward escalation path to notify the responsible orchestrator and human operator through GitHub; request suspension of affected work.
 - Distinguish proposals from approved decisions. Do not silently alter scope or shared contracts.
 - Publish an outcome on the issue before ending a run. Link supporting evidence, PRs and durable repository artifacts as applicable.
 - Do not self-accept or self-close assigned tickets.
@@ -35,3 +35,5 @@ All agent-to-agent assignments, clarifications, progress, findings, feedback and
 These outcomes apply across all agent types. Blocking and failure may interrupt any normal state; they are not repeated in every role-specific diagram. A successful run is distinct from ticket acceptance.
 
 The runtime mechanism for starting, resuming and recovering runs remains an open implementation decision.
+
+See [issue graph](../architecture/issue-graph.md) for node types, relationships and invariants.

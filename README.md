@@ -14,32 +14,31 @@ Transform business intent into verified software through scoped context, indepen
 
 An **initiative** owns the business problem, desired outcome, constraints and budget. Investigate the current state, map the transformation, define tickets with acceptance criteria and explicit deliverables, then execute according to dependencies.
 
+The [issue graph](architecture/issue-graph.md) is the control-plane data model: a single ownership tree, an execution DAG, explicit context references and upward communication events. Agents are execution units, not graph nodes.
+
 <details>
 <summary>Context hierarchy</summary>
 
 ```mermaid
 flowchart TD
-    I["Initiative: business intent"]
-    I --> P["Problem space"]
-    P --> P1["Research / jobs to be done"]
-    P --> P2["Requirements / desired outcome"]
-    I --> S["Solution space"]
-    S --> C["Current-state investigation"]
-    S --> M["Transformation plan and ticket map"]
-    C -. informs .-> M
-    M --> W1["Wave 1: orchestrator"]
-    M --> W2["Wave 2: orchestrator"]
-    W1 --> T1["Ticket A: planner / reviewer"]
-    W1 --> T2["Ticket B: planner / reviewer"]
-    W2 --> T3["Ticket C: planner / reviewer"]
-    W2 --> T4["Ticket D: planner / reviewer"]
-    T1 --> A1["Coding agent A"]
-    T2 --> A2["Coding agent B"]
-    T3 --> A3["Coding agent C"]
-    T4 --> A4["Coding agent D"]
+    I["Initiative"]
+    I --> P["Problem Root"]
+    P --> N["Problem Nodes"]
+    I --> S["Solution Root: transformation plan"]
+    S --> C["Current-state Investigation"]
+    S --> W1["Wave Reviewer 1"]
+    S --> W2["Wave Reviewer 2"]
+    W1 --> R1["Ticket Reviewer A"]
+    W1 --> R2["Ticket Reviewer B"]
+    W2 --> R3["Ticket Reviewer C"]
+    R1 --> T1["Implementation Ticket A"]
+    R2 --> T2["Research Ticket B"]
+    R3 --> T3["Verification Ticket C"]
+    N -. informs .-> S
+    C -. informs .-> S
 ```
 
-Context flows downward on demand; discoveries and compressed handoffs flow upward. Waves derive from the transformation plan. A ticket planner / reviewer retains the planning rationale and delegates bounded work to execution agents.
+Solid arrows represent issue ownership. Context is inherited by scope and retrieved on demand; discoveries and handoffs propagate upward. Waves derive from the transformation plan. The reviewer retains planning and acceptance context; a separate execution ticket gives its agent a bounded specification.
 
 </details>
 
@@ -84,7 +83,7 @@ flowchart LR
     C --> D
 ```
 
-The context tree defines knowledge and responsibility; the DAG defines execution order. Each node includes implementation, review and acceptance. B and C can run concurrently after A is accepted and integrated; D waits for both.
+The context tree defines knowledge and responsibility; the DAG defines execution order. Arrows here show prerequisite → dependent (the inverse of the stored `depends_on` edge). Each node includes execution, review and acceptance. B and C can run concurrently after A is accepted and integrated; D waits for both.
 
 </details>
 
@@ -100,9 +99,9 @@ The context tree defines knowledge and responsibility; the DAG defines execution
 
 Reasoning sessions should use read-only code access; execution agents get only the permissions needed for their assignment. Merge/integration authority is separate from implementation. Use isolated branches/worktrees.
 
-- Ticket issue: local decisions, progress, evidence and corrections.
-- Parent wave issue: discoveries affecting siblings.
-- Ancestor issue: cross-wave conflicts or business decisions.
+- Execution ticket: local progress, evidence and corrections.
+- Ticket reviewer: acceptance decisions and upward escalation.
+- Parent wave / ancestor issues: shared discoveries and cross-wave or business decisions.
 
 If a shared assumption is invalidated, identify affected work, notify the human and request suspension until resolved. Distinguish proposals from approved decisions. See [execution protocol](agents/execution-protocol.md).
 
@@ -129,7 +128,7 @@ Use executable constraints where possible, required workflow transitions where n
 | Area | Ownership |
 | --- | --- |
 | [agents/](agents/) | Execution roles and state machines |
-| [architecture/](architecture/) | System topology and decisions |
+| [architecture/](architecture/) | System topology, issue graph and decisions |
 | [knowledge/](knowledge/) | Shared business/domain knowledge |
 | [contracts/](contracts/) | Cross-machine interfaces and invariants |
 | [skills/](skills/) | Reusable capabilities |
