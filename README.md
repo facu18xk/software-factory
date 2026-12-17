@@ -1,25 +1,21 @@
 # Software Factory
 
-> v0.0 — Foundational operating model
+> v0.0 — Reusable, GitHub-native engineering operating model.
 
-A GitHub-native, human-directed system for turning business intent into verified software through context-aware agents, explicit planning and independent verification.
+Transform business intent into verified software through scoped context, independent execution, verification and continuous improvement.
 
-The goal is to improve an existing engineering workflow incrementally, not build an autonomous platform upfront.
+## Knowledge model
 
-## 1. Knowledge model: stock and flow
+- **Stock:** version-controlled architecture, domain knowledge, contracts, skills and verification.
+- **Flow:** GitHub issues and comments carry initiatives, plans, decisions, assignments, feedback and handoffs.
+- GitHub issues are the communication channel; no manual transfer of messages between agents.
 
-| Stock — repository files | Flow — GitHub issues and comments |
-| --- | --- |
-| Architecture and ADRs | Initiatives and investigations |
-| Domain knowledge and contracts | Execution plans and tickets |
-| Skills, conventions and invariants | Discoveries, decisions and feedback |
-| Tests and verification procedures | Progress, evidence and handoffs |
+## Operating model
 
-Issues coordinate active work. Durable engineering knowledge belongs in version-controlled files, linked to the issues and PRs that produced it. Completed work should improve both the software and the knowledge available for future work.
+An **initiative** owns the business problem, desired outcome, constraints and budget. Investigate the current state, map the transformation, define tickets with acceptance criteria and explicit deliverables, then execute according to dependencies.
 
-## 2. Context hierarchy
-
-An **initiative** is an outcome-oriented root issue, not an implementation ticket. It owns the business problem, objectives, constraints, budget and desired outcome.
+<details>
+<summary>Context hierarchy</summary>
 
 ```mermaid
 flowchart TD
@@ -43,13 +39,12 @@ flowchart TD
     T4 --> A4["Coding agent D"]
 ```
 
-- Each node owns its local context and shares relevant context with descendants.
-- Orchestrator sessions branch from their parent; retrieve relevant ancestor decisions and repository knowledge on demand.
-- Current-state investigation informs the transformation plan. Waves and their tickets are derived from that plan, not independent of it.
-- Each ticket has a dedicated planner / reviewer session branched from the wave orchestrator. This session retains the planning rationale, independently verifies and accepts the implementation; the coding agent receives a focused, actionable specification.
-- Discoveries and compressed handoffs propagate upward. Siblings communicate through comments on their common parent, rather than exchanging entire execution histories.
+Context flows downward on demand; discoveries and compressed handoffs flow upward. Waves derive from the transformation plan. A ticket planner / reviewer retains the planning rationale and delegates bounded work to execution agents.
 
-## 3. Initiative lifecycle
+</details>
+
+<details>
+<summary>Initiative lifecycle and planning gate</summary>
 
 ```mermaid
 flowchart TD
@@ -64,11 +59,12 @@ flowchart TD
     H --> J["Verify initiative outcome"]
 ```
 
-**Context sufficiency:** investigate until the intent, relevant system behavior, required changes, dependencies, invariants and verification strategy are understood. Resolve uncertainties that could invalidate the plan or affect multiple tickets before parallel execution. Delegate local uncertainties to implementers; escalate business decisions to the owner.
+Context is sufficient when intent, relevant current behavior, changes, dependencies, invariants and verification are understood. Resolve uncertainties that could invalidate shared work before parallel execution; delegate local uncertainties and escalate business decisions to the owner.
 
-## 4. Execution dependency graph
+</details>
 
-The context tree defines knowledge and responsibility. A separate directed acyclic graph (DAG) defines execution order. Each ticket node represents the full implementation–review–acceptance cycle, not just coding.
+<details>
+<summary>Execution dependency DAG</summary>
 
 ```mermaid
 flowchart LR
@@ -88,70 +84,73 @@ flowchart LR
     C --> D
 ```
 
-Illustrative: B and C can run concurrently after A is accepted and integrated. D waits for both. Agents know the scope of concurrent work. Waves group related work; explicit dependencies determine readiness.
+The context tree defines knowledge and responsibility; the DAG defines execution order. Each node includes implementation, review and acceptance. B and C can run concurrently after A is accepted and integrated; D waits for both.
 
-## 5. Roles and ticket lifecycle
+</details>
+
+<details>
+<summary>Roles, permissions and communication</summary>
 
 | Role | Responsibility |
 | --- | --- |
-| Initiative orchestrator | Business intent, global plan and cross-wave decisions |
-| Wave orchestrator | Shared contracts, ticket coordination and dependencies |
-| Ticket planner / reviewer | Specify the ticket, preserve rationale, independently verify, accept and integrate |
-| Coding agent | Investigate locally, implement, test and publish evidence |
+| Initiative orchestrator | Business intent, global plan, cross-wave decisions |
+| Wave orchestrator | Shared context, dependencies, cross-ticket coordination |
+| Ticket planner / reviewer | Specification, independent review and acceptance |
+| Execution agent | Bounded investigation, implementation or standards assessment |
 
-```mermaid
-flowchart TD
-    W["Wave orchestrator"] --> R["Branch session: ticket planner / reviewer"]
-    R -->|Issue: scope, constraints, ACs| A["Coding agent"]
-    A -->|PR and evidence| V{"Independent review"}
-    R --> V
-    V -->|Corrections via issue comments| A
-    V -->|Accepted| M["Merge and close ticket"]
-    M -->|Outcome and relevant discoveries| W
-    M --> K["Update durable knowledge when needed"]
-```
+Reasoning sessions should use read-only code access; execution agents get only the permissions needed for their assignment. Merge/integration authority is separate from implementation. Use isolated branches/worktrees.
 
-Each ticket specifies its scope, relevant context, dependencies, constraints and testable acceptance criteria (ACs). Implementation occurs in isolated branches/worktrees. Acceptance requires evidence, not the implementer's assertion alone.
+- Ticket issue: local decisions, progress, evidence and corrections.
+- Parent wave issue: discoveries affecting siblings.
+- Ancestor issue: cross-wave conflicts or business decisions.
 
-## 6. Communication and escalation
+If a shared assumption is invalidated, identify affected work, notify the human and request suspension until resolved. Distinguish proposals from approved decisions. See [execution protocol](agents/execution-protocol.md).
 
-| Scope | Channel | Action |
+</details>
+
+## Feedback loops
+
+| Loop | Trigger | Purpose |
 | --- | --- | --- |
-| Local | Ticket comments | Resolve or request corrections |
-| Shared | Parent wave comments | Publish findings and coordinate affected tickets |
-| Cross-wave / business | Ancestor issue comments | Escalate to the responsible orchestrator or owner |
+| [Implementation](loops/implementation.md) | Ticket / PR | Implement, verify, correct and accept |
+| [Production](loops/production.md) | Deployment / monitoring | Detect and remediate regressions |
+| [Maintenance](loops/maintenance.md) | Periodic audit | Detect drift and create remediation work |
+| [Knowledge](loops/knowledge.md) | Consequential discovery | Improve future execution |
 
-If a discovery invalidates a shared assumption or contract, identify affected agents, notify the human operator and request suspension of impacted work until resolved. Distinguish proposed changes from approved decisions. Preserve architectural decisions in repository files.
+<details>
+<summary>How loops are enforced</summary>
 
-## 7. Factory and machine structure
+Use executable constraints where possible, required workflow transitions where necessary, and LLM judgment for non-deterministic assessments. Gate integrations by risk, verify the exact revision being accepted, and revalidate affected approvals when assumptions change. The [loop protocol](loops/README.md) describes the connections and enforcement model; automation is not implemented yet.
 
-This repository is a reusable factory blueprint. Instantiate it for a product and create machines from the [machine template](templates/machine/README.md). A machine owns a bounded subsystem; an initiative may span multiple machines.
+</details>
 
-| Area | Factory-wide responsibility |
+## Factory structure
+
+| Area | Ownership |
 | --- | --- |
-| [agents/](agents/) | Execution roles, state machines and shared protocol |
-| [architecture/](architecture/) | System topology, boundaries and cross-machine decisions |
-| [knowledge/](knowledge/) | Shared business and domain knowledge |
-| [contracts/](contracts/) | Cross-machine interfaces, ownership and invariants |
-| [skills/](skills/) | Reusable engineering capabilities |
-| [verification/](verification/) | Integration and system-wide correctness |
-| [machines/](machines/) | Product-specific machine instances |
+| [agents/](agents/) | Execution roles and state machines |
+| [architecture/](architecture/) | System topology and decisions |
+| [knowledge/](knowledge/) | Shared business/domain knowledge |
+| [contracts/](contracts/) | Cross-machine interfaces and invariants |
+| [skills/](skills/) | Reusable capabilities |
+| [verification/](verification/) | System-wide correctness |
+| [loops/](loops/) | Feedback and verification algorithms |
+| [machines/](machines/) | Product-specific subsystems |
+| [templates/machine/](templates/machine/) | Reusable machine blueprint |
 
-Each machine has its own README, architecture, knowledge, contracts, skills and verification. Its README identifies the subsystem, source repositories, boundaries, dependencies and entry points for the agent's context.
+Each machine owns local architecture, knowledge, contracts, skills and verification. A machine README identifies its boundary, implementation repositories, dependencies and context entry points.
 
-- **Local correctness:** each machine satisfies its own responsibilities and contracts.
-- **Global correctness:** independently produced changes remain compatible and jointly satisfy the initiative.
-- **Authority:** define shared knowledge and contracts once, with a clear owner. Reference them rather than copy them.
-- **Asynchronous execution:** use versioned contracts, explicit ticket dependencies, isolated work and integration checks. Escalate changes that invalidate assumptions through the relevant GitHub issue before affected work continues.
+**Local correctness is not global correctness.** Use canonical versioned contracts, explicit dependencies, isolation and integration checks to preserve compatibility during asynchronous work. Reference authoritative knowledge instead of duplicating it.
 
-GitHub issues remain the flow of work; this structure holds the stock of project knowledge. Do not duplicate live ticket state in repository files.
+<details>
+<summary>Iteration roadmap</summary>
 
-## 8. Initial implementation direction
+- **v0.0:** formalize the operating model.
+- **v0.1:** minimal frontend for issue trees, dependency graphs, sessions and execution state.
+- **v0.2+:** automate recurring coordination and verification bottlenecks.
 
-- **v0.0:** formalize the existing workflow.
-- **v0.1:** minimal frontend to navigate initiatives, issue trees, dependency graphs, agent sessions and execution state; GitHub remains the persistent backend.
-- **v0.2+:** automate context retrieval, coordination and repetitive transitions as real bottlenecks emerge.
+Session management, state synchronization, agent runtimes and automation boundaries remain open decisions.
 
-Session management, state synchronization, agent runtimes and automation boundaries remain open implementation decisions.
+</details>
 
-**Principle:** build the factory around real engineering friction. Preserve what works, automate what repeatedly costs time, and let project knowledge compound.
+Build the factory around real engineering friction and let project knowledge compound.
