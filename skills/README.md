@@ -8,6 +8,17 @@ Agent lifecycles and communication rules live in [agents/](../agents/).
 
 ## Ticket lifecycle skills
 
+```mermaid
+flowchart LR
+    Q["Qualify ticket"] --> P["Plan implementation"]
+    P --> I["Implement"]
+    I --> R{"Review issue PR"}
+    R -->|Corrections on issue| P
+    R -->|Approved| M["Merge gates"]
+    R -->|Blocked| B["Resolve blocker"]
+    B --> R
+```
+
 | Skill | Apply before |
 | --- | --- |
 | [Qualify ticket](qualify-ticket/SKILL.md) | Creating, sizing, splitting, scheduling or releasing a proposed ticket. |
