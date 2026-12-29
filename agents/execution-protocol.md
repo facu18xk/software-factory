@@ -16,12 +16,12 @@ State machines describe individual execution runs, not the entire ticket lifecyc
 
 All agent-to-agent assignments, clarifications, progress, findings, feedback and handoffs flow through GitHub issues and comments. Humans do not manually transfer messages between sessions.
 
-- Read the assigned issue, relevant ancestor context, repository knowledge and new comments before starting or resuming.
+- Build and refresh the assigned ticket's bounded context using the [context hierarchy and coherence protocol](../architecture/context-hierarchy.md). Record relevant source revisions and refresh at its checkpoints; do not proceed or approve against stale authoritative inputs.
 - Resolve local decisions within scope; report blockers to the assigned issue.
 - Know the scope of concurrent work. Publish cross-cutting discoveries on the assigned issue for its reviewer; the reviewer escalates to the parent wave issue, and the wave escalates broader conflicts to the appropriate ancestor. Do not coordinate directly with sibling agents.
 - If a shared assumption is invalidated, stop affected local work, identify impacted tickets, and use the upward escalation path to notify the responsible orchestrator and human operator through GitHub; request suspension of affected work.
 - Distinguish proposals from approved decisions. Do not silently alter scope or shared contracts.
-- Publish an outcome on the issue before ending a run. Link supporting evidence, PRs and durable repository artifacts as applicable.
+- Publish an outcome on the issue before ending a run, including candidate revision, context read set and any unresolved impact alerts. Link supporting evidence, PRs and durable repository artifacts as applicable.
 - Do not self-accept or self-close assigned tickets.
 
 ## Run outcomes
