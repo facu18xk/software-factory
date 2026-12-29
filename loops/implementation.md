@@ -34,7 +34,7 @@ flowchart TD
 | Evidence | Exact PR diff, test/CI results and required artifacts |
 | Wave compatibility | Current L2 wave scope, shared decisions, sibling changes and evidence relevant to acceptance |
 
-The ticket reviewer retains the planning rationale but independently retrieves current authoritative context. Record the reviewed candidate revision and relevant read set.
+The ticket reviewer retains the planning rationale but independently retrieves current authoritative context. Apply [review-issue-pr](../skills/review-issue-pr/SKILL.md) to verify the exact candidate, record its reviewed revision/read set, and publish the verdict and actionable corrections on the original execution issue. On a correction run, the execution agent reads that same issue and returns the revised candidate and evidence there.
 
 ## Acceptance rules
 

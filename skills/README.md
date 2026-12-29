@@ -12,6 +12,7 @@ Agent lifecycles and communication rules live in [agents/](../agents/).
 | --- | --- |
 | [Qualify ticket](qualify-ticket/SKILL.md) | Creating, sizing, splitting, scheduling or releasing a proposed ticket. |
 | [Plan ticket implementation](plan-ticket-implementation/SKILL.md) | Starting/resuming implementation, preparing a `/plan`, or correcting a ticket after review. |
+| [Review issue implementation](review-issue-pr/SKILL.md) | Accepting or re-reviewing a ticket candidate, deciding merge readiness, and publishing corrections on its execution issue. |
 
 Use the relevant `SKILL.md` as instructions in the agent's session. The project stays the source of truth for decisions, constraints and evidence; the skills provide reusable procedure, not additional state or authority.
 
