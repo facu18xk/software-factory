@@ -100,6 +100,6 @@ A discovery or proposed change is not an approved decision.
 
 ## 6. Next algorithms
 
-This model defines the inputs for context traversal/reconstruction, propagation, scheduling, handoffs and invalidation. Their algorithms, exact lifecycle transitions and storage serialization are not implemented yet.
+The [context hierarchy and coherence protocol](context-hierarchy.md) defines context traversal/reconstruction, propagation, invalidation and wave acceptance over this graph. Runtime implementation, scheduling algorithms, exact lifecycle transitions and storage serialization remain open.
 
 See [agent execution protocol](../agents/execution-protocol.md) and [implementation loop](../loops/implementation.md).

@@ -40,6 +40,8 @@ flowchart TD
 
 Solid arrows represent issue ownership. Context is inherited by scope and retrieved on demand; discoveries and handoffs propagate upward. Waves derive from the transformation plan. The reviewer retains planning and acceptance context; a separate execution ticket gives its agent a bounded specification.
 
+The [context hierarchy and coherence protocol](architecture/context-hierarchy.md) formalizes L1 (ticket/session), L2 (wave) and L3 (initiative/project) as scoped views of existing authoritative sources. Ticket reviewers independently retrieve relevant wave context; the wave orchestrator manages revision invalidation and the integration barrier. No additional context store or issue types are required.
+
 </details>
 
 <details>

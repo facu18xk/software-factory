@@ -32,8 +32,9 @@ flowchart TD
 | Compatibility | Canonical local and shared contracts |
 | Code quality | Applicable standards and skills |
 | Evidence | Exact PR diff, test/CI results and required artifacts |
+| Wave compatibility | Current L2 wave scope, shared decisions, sibling changes and evidence relevant to acceptance |
 
-The ticket reviewer retains the planning rationale but independently retrieves current authoritative context.
+The ticket reviewer retains the planning rationale but independently retrieves current authoritative context. Record the reviewed candidate revision and relevant read set.
 
 ## Acceptance rules
 
@@ -41,5 +42,9 @@ The ticket reviewer retains the planning rationale but independently retrieves c
 - Classify risk by blast radius; changes to financial logic, security/data boundaries or cross-machine contracts require human review under the proposed initial policy. Unknown risk must be escalated. Low-risk fast-track requires an explicitly approved policy and passing gates.
 - Request corrections, clarifications and escalations via GitHub issues. Block rather than guess when shared assumptions or requirements are unresolved.
 - The execution agent cannot self-accept, self-close or self-merge. The authorized reviewer/integrator merges only after gates pass and publishes the outcome to the parent issue.
+
+## Wave completion
+
+Ticket acceptance is not wave acceptance. The existing wave orchestrator checks the composed candidate set and actual integrated revisions against wave ACs and shared contracts, resolves impact alerts, and records integration evidence before dependent waves proceed. Revalidate affected approvals when relevant inputs or the composition change. Follow the [context hierarchy and coherence protocol](../architecture/context-hierarchy.md) for the detailed barrier.
 
 See [implementation agent](../agents/implementation.md), [standards verification agent](../agents/standards-verification.md) and [execution protocol](../agents/execution-protocol.md).
