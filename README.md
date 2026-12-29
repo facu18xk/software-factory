@@ -60,7 +60,7 @@ flowchart TD
     H --> J["Verify initiative outcome"]
 ```
 
-Context is sufficient when intent, relevant current behavior, changes, dependencies, invariants and verification are understood. Resolve uncertainties that could invalidate shared work before parallel execution; delegate local uncertainties and escalate business decisions to the owner.
+Context is sufficient when intent, relevant current behavior, changes, dependencies, invariants and verification are understood. Resolve uncertainties that could invalidate shared work before parallel execution; delegate local uncertainties and escalate business decisions to the owner. Apply [ticket qualification](skills/qualify-ticket/SKILL.md) before scheduling and [implementation planning](skills/plan-ticket-implementation/SKILL.md) before execution; preserve full acceptance gates while releasing independently safe work.
 
 </details>
 

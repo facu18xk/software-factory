@@ -1,6 +1,6 @@
 # Implementation Loop
 
-**Trigger:** A specified ticket with satisfied dependencies, or an authorized correction.
+**Trigger:** A specified ticket with satisfied start prerequisites, or an authorized correction. The ticket planner/reviewer applies [qualify-ticket](../skills/qualify-ticket/SKILL.md) before releasing work; distinguish true start prerequisites from final acceptance obligations, preserving the existing dependency and wave policy. The execution agent applies [plan-ticket-implementation](../skills/plan-ticket-implementation/SKILL.md) on claim/resume. No final acceptance gate is waived by an earlier implementation start.
 
 **Objective:** Deliver an independently verified change that satisfies its acceptance criteria and remains compatible with the system.
 

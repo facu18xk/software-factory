@@ -20,7 +20,7 @@ stateDiagram-v2
     PublishPR --> [*]
 ```
 
-- **ReadIssue:** Understand the specification and retrieve relevant context.
+- **ReadIssue:** Understand the specification and retrieve relevant context. Apply [plan-ticket-implementation](../skills/plan-ticket-implementation/SKILL.md): verify readiness and current evidence, map ACs to actions/checks, and establish the cheapest correct feedback loop. For small changes this may be a brief internal plan; a plan-only request remains read-only. Return an oversized or unresolved assignment to its reviewer using [qualify-ticket](../skills/qualify-ticket/SKILL.md), rather than silently expanding scope.
 - **Implement:** Make scoped changes in an isolated branch/worktree.
 - **Validate:** Check the changes against the acceptance criteria and applicable tests.
 - **PublishPR:** Publish the PR and verification evidence on the issue.
