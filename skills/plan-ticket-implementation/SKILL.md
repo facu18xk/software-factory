@@ -22,7 +22,7 @@ For tickets touching databases, data pipelines, reports or financial calculation
 
 ## 1. Establish the current state, not a new plan from scratch
 
-Read the issue body, latest substantive comments/handoff/review, relevant parent ticket or milestone decisions, repository instructions, dependency outputs, and exact base/candidate revisions. Resolve explicit context references and inspect the actual affected source, contracts and tests. Use the smallest relevant read set; reference links and revisions instead of copying whole histories.
+Apply [gather-context](../context/gather-context/SKILL.md): read the issue body's status/pins blocks, the latest non-superseded typed comment per event class, relevant parent ticket or milestone decisions, repository instructions, dependency outputs, and exact base/candidate revisions — dependency state pulled from the graph, not from sibling comment streams. Resolve explicit context references and inspect the actual affected source, contracts and tests. Use the smallest relevant read set; reference links and revisions instead of copying whole histories.
 
 Reconcile statuses against actual code, commits, PRs and evidence. Distinguish implementor-reported results, independently accepted results, and unverified claims. Do not reimplement accepted work or reopen approved architecture without concrete contradictory evidence.
 

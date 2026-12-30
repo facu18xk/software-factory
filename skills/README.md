@@ -10,13 +10,16 @@ Agent lifecycles and communication rules live in [agents/](../agents/).
 
 ```mermaid
 flowchart LR
-    Q["Qualify ticket"] --> P["Plan implementation"]
+    Q["Qualify ticket"] --> G["Gather context"]
+    G --> P["Plan implementation"]
     P --> I["Implement"]
-    I --> R{"Review issue PR"}
+    I --> C["Place handoff"]
+    C --> R{"Review issue PR"}
     R -->|Corrections on issue| P
     R -->|Approved| M["Merge gates"]
     R -->|Blocked| B["Resolve blocker"]
     B --> R
+    M --> N["Prune at wave close"]
 ```
 
 | Skill | Apply before |
@@ -28,3 +31,7 @@ flowchart LR
 Use the relevant `SKILL.md` as instructions in the agent's session. The project stays the source of truth for decisions, constraints and evidence; the skills provide reusable procedure, not additional state or authority.
 
 For agents running in other repositories, provide a local path or a pinned accessible reference to the skill. Do not assume a runtime discovers this directory automatically.
+
+## Context engineering
+
+The issue-tree context layer lives in [context/](context/README.md): [gather-context](context/gather-context/SKILL.md) (read), [place-context](context/place-context/SKILL.md) (write), [prune-context](context/prune-context/SKILL.md) (maintain) and [consolidate-tree](context/consolidate-tree/SKILL.md) (remediate a polluted tree), governed by one [format contract](context/FORMAT.md). Gather before planning; place before every publish; prune at wave close.

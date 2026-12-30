@@ -48,6 +48,7 @@ A ticket is **READY** only when:
 - Necessary prerequisites for starting are accepted at the correct granularity.
 - Inputs/outputs, compatibility, ownership and integration boundaries are known.
 - Acceptance evidence is feasible in the authorized environment and a cheap feedback path exists (or its absence is a stated risk with remediation).
+- The ticket body carries [context format](../context/FORMAT.md) state blocks: an initial pins block with base revision, expected dependencies and blockers, so later sessions reconstruct state mechanically.
 - Scope fits a bounded agent context and an independent reviewer can assess the candidate.
 
 Return one disposition: READY, SPLIT, NEEDS_DECISION, or BLOCKED. Do not mark a ticket ready simply because it has a detailed body. Unknowns that invalidate correctness or cross-agent work require investigation or owner decision first. Give the smallest action that resolves each blocker.
@@ -78,6 +79,7 @@ Scope / non-goals:
 Required inputs / outputs and approved decisions:
 Start prerequisites and exact outputs:
 Final acceptance dependencies (if different):
+Pins block (initial status, base, deps, blockers — see context FORMAT.md):
 Ownership / affected consumers:
 Acceptance criteria (numbered, observable):
 Verification (cheap-first; real/negative/compatibility checks where relevant):
