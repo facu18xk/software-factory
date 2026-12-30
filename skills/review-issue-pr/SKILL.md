@@ -9,7 +9,7 @@ description: Independently review a coding agent's candidate PR, branch or commi
 
 Determine whether the exact implementation solves the assigned issue, satisfies its acceptance criteria (ACs), preserves system invariants, and is safe to integrate. Act as an independent ticket reviewer, not the implementation agent.
 
-Follow the [context hierarchy](../../architecture/context-hierarchy.md), [execution protocol](../../agents/execution-protocol.md), and [implementation loop](../../loops/implementation.md). The issue and its approved decisions are the specification; the agent's handoff is a claim to verify, not proof. Review is read-only for source/data, with issue-comment publication and applicable upward escalation as the normal output. Do not fix code, change scope or policy, submit a formal PR approval, merge, deploy, or close an issue without separate authority.
+Follow the [context hierarchy](references/software-factory/architecture/context-hierarchy.md), [execution protocol](references/software-factory/agents/execution-protocol.md), and [implementation loop](references/software-factory/loops/implementation.md). The issue and its approved decisions are the specification; the agent's handoff is a claim to verify, not proof. Review is read-only for source/data, with issue-comment publication and applicable upward escalation as the normal output. Do not fix code, change scope or policy, submit a formal PR approval, merge, deploy, or close an issue without separate authority.
 
 ## 1. Pin the candidate and acquire context
 

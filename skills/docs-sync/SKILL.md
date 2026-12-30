@@ -1,3 +1,8 @@
+---
+name: docs-sync
+description: Set up, sync, or audit repository documentation and agent instructions against the code.
+---
+
 Sync agent docs
 Keep docs true and short. The code is the source of truth.
 
